@@ -1,0 +1,11 @@
+# Propiedad por entregable / dominio
+/Services/ApiGateway/               @rodriguez153941
+/Services/BookingService/           @rodriguez153941
+/Services/SpaceManagementService/   @rodriguez153941
+/Services/Audit/                    @rodriguez153941
+/Services/Identity/                 @rodriguez153941
+/Shared/                            @rodriguez153941
+/clients/WebApp/                    @rodriguez153941
+/clients/MobileApp/                 @rodriguez153941
+/infra/                             @rodriguez153941
+/.github/                           @rodriguez153941
