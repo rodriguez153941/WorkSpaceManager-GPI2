@@ -83,22 +83,21 @@ jobs:
           artifact-name: workspacemanager-sbom
 
   # 4. Análisis SAST y calidad de código (SonarCloud)
-  # Descomenta cuando tengas SONAR_TOKEN en GitHub Secrets y rellenes ORG/PROJECT_KEY
-  # sonarcloud:
-  #   name: SonarCloud Scan
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v4
-  #       with:
-  #         fetch-depth: 0
-  #     - name: SonarCloud Scan
-  #       uses: SonarSource/sonarcloud-github-action@master
-  #       env:
-  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  #         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  #       with:
-  #         args: >
-  #           -Dsonar.organization=<TU_ORG>
-  #           -Dsonar.projectKey=<TU_PROJECT_KEY>
-  #           -Dsonar.sources=Services,Shared,clients
+  sonarcloud:
+    name: SonarCloud Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=rodriguez153941
+            -Dsonar.projectKey=rodriguez153941_WorkSpaceManager-GPI2
+            -Dsonar.sources=Services,Shared,clients
