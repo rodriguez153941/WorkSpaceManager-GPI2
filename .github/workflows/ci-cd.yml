@@ -1,0 +1,68 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # 1. Detección de secretos (Gitleaks)
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # 2. Detección selectiva de cambios
+  changes:
+    name: Detect Changed Components
+    runs-on: ubuntu-latest
+    outputs:
+      shared: ${{ steps.filter.outputs.shared }}
+      api_gateway: ${{ steps.filter.outputs.api_gateway }}
+      audit: ${{ steps.filter.outputs.audit }}
+      booking: ${{ steps.filter.outputs.booking }}
+      identity: ${{ steps.filter.outputs.identity }}
+      space: ${{ steps.filter.outputs.space }}
+      webapp: ${{ steps.filter.outputs.webapp }}
+      mobileapp: ${{ steps.filter.outputs.mobileapp }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared:
+              - 'Shared/**'
+            api_gateway:
+              - 'Services/ApiGateway/**'
+              - 'Shared/**'
+            audit:
+              - 'Services/Audit/**'
+              - 'Shared/**'
+            booking:
+              - 'Services/BookingService/**'
+              - 'Shared/**'
+            identity:
+              - 'Services/Identity/**'
+              - 'Shared/**'
+            space:
+              - 'Services/SpaceManagementService/**'
+              - 'Shared/**'
+            webapp:
+              - 'clients/WebApp/**'
+            mobileapp:
+              - 'clients/MobileApp/**'
