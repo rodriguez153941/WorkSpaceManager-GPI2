@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calcula métricas DORA básicas desde la API REST de GitHub."""
+"""Calcula métricas DORA básicas desde la API REST de GitHub holas."""
 
 import json
 import os
