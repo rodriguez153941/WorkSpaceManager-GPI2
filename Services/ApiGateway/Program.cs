@@ -13,6 +13,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
 // JWT Authentication
+// Hotfix: variables de entorno y GitHub Secrets prevalecen sobre appsettings.json (refs #1)
 var keycloakAuthority = builder.Configuration["Keycloak:Authority"];
 var keycloakRealm = builder.Configuration["Keycloak:Realm"];
 
